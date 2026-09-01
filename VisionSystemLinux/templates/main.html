@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision System Plants AI Monitor</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body class="state-loading" id="appBody">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-wrapper">
+                <img src="/static/logo-small.png" alt="AI Monitor Logo" class="brand-logo"
+                    style="width: 38px; height: 38px; border-radius: 12px; box-shadow: 0 4px 10px var(--primary-glow); object-fit: cover; background: var(--primary-light);">
+                <span class="logo-text">AI Monitor</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-target="view-dashboard">
+                <span class="nav-icon"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M4 13h6c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v8c0 .55.45 1 1 1zm0 8h6c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1zm10 0h6c.55 0 1-.45 1-1v-8c0-.55-.45-1-1-1h-6c-.55 0-1 .45-1 1v8c0 .55.45 1 1 1zM13 4v4c0 .55.45 1 1 1h6c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1h-6c-.55 0-1 .45-1 1z" />
+                    </svg></span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-target="view-monitor">
+                <span class="nav-icon"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M21 3H3c-1.11 0-2 .89-2 2v12c0 1.1.89 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.11-.9-2-2-2zm0 14H3V5h18v12z" />
+                    </svg></span>
+                <span class="nav-text">Monitor</span>
+            </a>
+            <a href="#" class="nav-item" data-target="view-history">
+                <span class="nav-icon"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+                    </svg></span>
+                <span class="nav-text">Historial</span>
+            </a>
+            <a href="#" class="nav-item" data-target="view-stats">
+                <span class="nav-icon"><svg viewBox="0 0 24 24">
+                        <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z" />
+                    </svg></span>
+                <span class="nav-text">Estadísticas</span>
+            </a>
+            <a href="#" class="nav-item" data-target="view-settings">
+                <span class="nav-icon"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41L9.25 5.35C8.66 5.59 8.12 5.92 7.63 6.29L5.24 5.33c-.22-.08-.47 0-.59.22L2.73 8.87c-.11.2-.06.47.12.61l2.03 1.58c-.04.3-.06.61-.06.94s.02.64.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .43-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.49-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                    </svg></span>
+                <span class="nav-text">Configuración</span>
+            </a>
+            <a href="#" class="nav-item nav-item-servo" id="servoControlToggle">
+                <span class="nav-icon"><svg viewBox="0 0 24 24">
+                        <path d="M12 2l7 4v6c0 4.8-3 9.4-7 10-4-0.6-7-5.2-7-10V6l7-4zm0 3.1L8 7.3v4.8c0 3.1 1.7 6.3 4 7 2.3-.7 4-3.9 4-7V7.3l-4-2.2zm-1 3.4h2v3h3v2h-3v3h-2v-3H8v-2h3v-3z" />
+                    </svg></span>
+                <span class="nav-text">Mission Camera Control</span>
+            </a>
+            <a href="#" class="nav-item nav-item-servo-secondary" id="sg90ControlToggle">
+                <span class="nav-icon"><svg viewBox="0 0 24 24">
+                        <path d="M6 10h12v4H6v-4zm-2 1h2v2H4v-2zm14 0h2v2h-2v-2zM8 7h8v2H8V7zm0 8h8v2H8v-2z" />
+                    </svg></span>
+                <span class="nav-text">Micro Servo SG90</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="header-left">
+                <button id="sidebarToggle" class="icon-btn" title="Toggle Sidebar">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+                    </svg>
+                </button>
+                <h1 class="page-title">Monitoring Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="system-status-pill">
+                    <div class="status-dot"></div>
+                    System Online
+                </div>
+                <!-- Dark Mode Toggle -->
+                <button id="themeToggle" class="icon-btn" title="Toggle Dark Mode">
+                    <svg id="themeIcon" viewBox="0 0 24 24">
+                        <path
+                            d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" />
+                    </svg>
+                </button>
+                <button id="marsToggle" class="icon-btn mars-btn" title="Mars Mode">
+                    <span class="mars-btn-reactor" aria-hidden="true"></span>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C7 2 3 6 3 11c0 3.5 2 6.5 5 8v3l4-2 4 2v-3c3-1.5 5-4.5 5-8 0-5-4-9-9-9z" />
+                    </svg>
+                    <span class="mars-btn-label">Mars Mode</span>
+                    <span class="mars-btn-status">STANDBY</span>
+                </button>
+                <button id="missionControlToggle" class="icon-btn mission-btn" title="Mission Control">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l8 4v6c0 5.55-3.84 10.74-8 12-4.16-1.26-8-6.45-8-12V6l8-4zm0 2.2L6 7v5c0 4.44 2.89 8.78 6 9.98 3.11-1.2 6-5.54 6-9.98V7l-6-2.8zm-1 3.8h2v5h-2V8zm0 6h2v2h-2v-2z" />
+                    </svg>
+                    <span class="mission-btn-label">Mission</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="views-container" id="views-container">
+            <!-- View: Dashboard -->
+            <main id="view-dashboard" class="dashboard view-section active-view">
+                <!-- Camera Card -->
+                <div class="card cam-section">
+                    <div class="card-header">
+                        <div class="card-header-title">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M15 8v8H5V8h10m1-2H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4V7c0-.55-.45-1-1-1z" />
+                            </svg>
+                            Live Detection Feed
+                        </div>
+                    </div>
+                    <div class="cam-container">
+                        <div class="cam-overlay"></div>
+                        <div class="cam-crosshair"></div>
+                        <div class="cam-badge">LIVE STREAM</div>
+                        <!-- UNCHANGED FLASK VIDEO ENDPOINT -->
+                        <img id="videoStream" src="/video" alt="Live Stream">
+                    </div>
+                </div>
+
+                <!-- AI Decision Panel -->
+                <div class="card result-section">
+                    <div class="card-header">
+                        <div class="card-header-title">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2L2 22h20L12 2zm0 3.84L18.26 19H5.74L12 5.84zM11 10h2v5h-2v-5zm0 6h2v2h-2v-2z" />
+                            </svg>
+                            Current Diagnosis
+                            <select id="cameraSelect" style="
+                        margin-left: auto;
+                        background: var(--bg-main);
+                        border: 1px solid var(--border-color);
+                        border-radius: 10px;
+                        padding: 6px 10px;
+                        color: var(--text-main);
+                        font-weight: 600;
+                        cursor: pointer;
+                        font-size: 0.8rem;
+                        ">
+                            </select>
+
+                        </div>
+                        <span class="status-badge-header"></span>
+                    </div>
+                    <div class="result-panel">
+                        <div class="status-icon-large" id="statusIcon">
+                            <!-- Default loading -->
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 4V2A10 10 0 0 0 2 12h2a8 8 0 0 1 8-8z" />
+                            </svg>
+                        </div>
+                        <div class="result-text" id="resultText">Waiting...</div>
+                        <div class="confidence-wrapper">
+                            <div class="confidence-header">
+                                <span>Confidence Level</span>
+                                <span id="confidenceText">0%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="confidenceBar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Info -->
+                <div class="card info-section">
+                    <div class="card-header">
+                        <div class="card-header-title">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41L9.25 5.35C8.66 5.59 8.12 5.92 7.63 6.29L5.24 5.33c-.22-.08-.47 0-.59.22L2.73 8.87c-.11.2-.06.47.12.61l2.03 1.58c-.04.3-.06.61-.06.94s.02.64.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .43-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.49-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                            </svg>
+                            System Information
+                        </div>
+                    </div>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <span class="info-label">AI Model</span>
+                            <span class="info-value active">TF-Lite Edge</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Resolution</span>
+                            <span class="info-value">1280x720</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Inference FPS</span>
+                            <span class="info-value active" id="simFps">~30 FPS</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Server Status</span>
+                            <span class="info-value">Connected</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Log History -->
+                <div class="card history-section">
+                    <div class="card-header">
+                        <div class="card-header-title">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+                            </svg>
+                            Detection Log
+                        </div>
+                    </div>
+                    <ul class="history-list" id="historyList">
+                        <li class="history-item"><span class="history-label" style="color:var(--text-muted)">Awaiting
+                                data...</span></li>
+                    </ul>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-section">
+                    <div class="card stat-card">
+                        <div class="card-header" style="justify-content:center;margin-bottom:0.5rem">Health Score</div>
+                        <div class="stat-val good" id="statHealth">--%</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="card-header" style="justify-content:center;margin-bottom:0.5rem">Alerts</div>
+                        <div class="stat-val warn" id="statAlerts">0</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="card-header" style="justify-content:center;margin-bottom:0.5rem">Uptime</div>
+                        <div class="stat-val" style="color:var(--text-main)">100%</div>
+                    </div>
+                </div>
+
+                <!-- Hardware Controls -->
+                <div class="card controls-section">
+                    <div class="card-header">
+                        <div class="card-header-title">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z" />
+                            </svg>
+                            Hardware Controls
+                        </div>
+                    </div>
+                    <div class="controls-grid">
+                        <button id="btnRefreshCam" class="control-btn primary">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z" />
+                            </svg>
+                            Refresh Camera
+                        </button>
+                        <button id="btnToggleAI" class="control-btn" title="Modo Automático/Manual">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M15 15H3v2h12v-2zm0-8H3v2h12V7zM3 13h18v-2H3v2zm22-4h-6v2h6V9zM21 15h-2v2h2v-2zm-6 0h-2v2h2v-2z" />
+                            </svg>
+                            Toggle AI
+                        </button>
+                        <button id="btnSnapshot" class="control-btn" title="Guardar captura actual">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" />
+                            </svg>
+                            Snapshot
+                        </button>
+                        <button id="btnResetSystem" class="control-btn">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                            </svg>
+                            Reset System
+                        </button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- View: Monitor -->
+            <div id="view-monitor" class="view-section">
+                <div class="card cam-section"
+                    style="grid-column: 1 / -1; grid-row: 1 / 2; display: flex; flex-direction: column; min-height: 85vh;">
+                    <div class="card-header">
+                        <div class="card-header-title">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M15 8v8H5V8h10m1-2H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4V7c0-.55-.45-1-1-1z" />
+                            </svg>
+                            Professional Monitor View
+                        </div>
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <span id="monitorFps"
+                                style="font-size: 0.8rem; color: var(--text-muted); font-family: monospace;"></span>
+                            <select id="monitorCameraSelect"
+                                style="
+                            background: var(--bg-main); border: 1px solid var(--border-color);
+                            border-radius: 10px; padding: 6px 10px; color: var(--text-main); font-weight: 600; cursor: pointer; font-size: 0.8rem;">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="cam-container" id="monitorCamContainer" style="flex: 1; border-width: 3px;">
+                        <!-- video element will be appended here dynamically -->
+                        <div class="cam-overlay"></div>
+                        <div class="cam-crosshair"></div>
+                        <div class="cam-badge">LIVE STREAM</div>
+                    </div>
+                    <div style="padding-top: 1.5rem; text-align: center;">
+                        <h2 id="monitorResultText"
+                            style="margin: 0; font-size: 2rem; color: var(--text-main); transition: var(--transition);">
+                            Waiting...</h2>
+                        <div
+                            style="width: 100%; height: 6px; background: var(--border-color); border-radius: 4px; overflow: hidden; margin-top: 15px;">
+                            <div id="monitorConfBar"
+                                style="height: 100%; width: 0%; background: var(--primary); transition: width 0.4s ease, background 0.4s ease;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: History -->
+            <div id="view-history" class="view-section">
+                <div class="card" style="flex: 1;">
+                    <div class="card-header">
+                        <div class="card-header-title">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+                            </svg>
+                            Full History Log
+                        </div>
+                        <button id="btnClearHistory" class="control-btn"
+                            style="padding: 0.5rem 1rem; border-radius: 8px;">Clear History</button>
+                    </div>
+                    <ul class="history-list" id="fullHistoryList" style="max-height: 75vh;">
+                        <li class="history-item"><span class="history-label" style="color:var(--text-muted)">Awaiting
+                                data...</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- View: Stats -->
+            <div id="view-stats" class="view-section">
+                <div class="stats-section"
+                    style="grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div class="card stat-card">
+                        <div class="card-header" style="justify-content:center;margin-bottom:0.5rem">Health Score</div>
+                        <div class="stat-val good" id="fullStatHealth">--%</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="card-header" style="justify-content:center;margin-bottom:0.5rem">Total Alerts</div>
+                        <div class="stat-val warn" id="fullStatAlerts">0</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="card-header" style="justify-content:center;margin-bottom:0.5rem">Total Detections
+                        </div>
+                        <div class="stat-val" id="fullStatTotal" style="color:var(--primary)">0</div>
+                    </div>
+                </div>
+
+                <!-- Real-time Analytics Charts -->
+                <div class="charts-grid"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                    <!-- Chart 1: Detection Trend -->
+                    <div class="card">
+                        <div class="card-header" style="font-weight: 600; color: var(--text-main);">
+                            <svg viewBox="0 0 24 24" width="18" height="18"
+                                style="margin-right: 8px; fill: currentColor;">
+                                <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z" />
+                            </svg>
+                            Detection Trend (Real-time)
+                        </div>
+                        <div style="position: relative; height: 250px; width: 100%; padding-top: 10px;">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Class Distribution -->
+                    <div class="card">
+                        <div class="card-header" style="font-weight: 600; color: var(--text-main);">
+                            <svg viewBox="0 0 24 24" width="18" height="18"
+                                style="margin-right: 8px; fill: currentColor;">
+                                <path
+                                    d="M11 2v20c-5.07-.5-9-4.79-9-10s3.93-9.5 9-10zm2.03 0v8.99H22c-.47-4.74-4.24-8.52-8.97-8.99zm0 11.01V22c4.74-.47 8.5-4.25 8.97-8.99h-8.97z" />
+                            </svg>
+                            Class Distribution
+                        </div>
+                        <div style="position: relative; height: 250px; width: 100%; padding-top: 10px;">
+                            <canvas id="classPieChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 3: Activity Bar Chart -->
+                    <div class="card" style="grid-column: 1 / -1;">
+                        <div class="card-header" style="font-weight: 600; color: var(--text-main);">
+                            <svg viewBox="0 0 24 24" width="18" height="18"
+                                style="margin-right: 8px; fill: currentColor;">
+                                <path
+                                    d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+                            </svg>
+                            Activity by Class
+                        </div>
+                        <div style="position: relative; height: 250px; width: 100%; padding-top: 10px;">
+                            <canvas id="activityBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 1.5rem; flex: 1;">
+                    <div class="card-header">Trend Indicator</div>
+                    <div
+                        style="height: 30px; width: 100%; background: var(--border-color); border-radius: 15px; overflow: hidden; display: flex;">
+                        <div id="trendHealthy"
+                            style="height: 100%; width: 50%; background: var(--healthy); transition: 0.5s;"></div>
+                        <div id="trendDanger"
+                            style="height: 100%; width: 50%; background: var(--danger); transition: 0.5s;"></div>
+                    </div>
+                    <p
+                        style="text-align: center; margin-top: 1.5rem; color: var(--text-muted); font-size: 0.95rem; font-weight: 500;">
+                        Ratio of Healthy vs Danger predictions</p>
+                </div>
+            </div>
+
+            <!-- View: Settings -->
+            <div id="view-settings" class="view-section">
+                <div class="card" style="max-width: 600px; margin: 0 auto; width: 100%;">
+                    <div class="card-header">System Configuration</div>
+
+                    <div class="info-list" style="margin-top: 1rem;">
+                        <div class="info-item" style="padding: 1.5rem 0;">
+                            <div>
+                                <div class="info-label"
+                                    style="color: var(--text-main); font-weight: 600; font-size: 1rem;">Theme Mode</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Switch
+                                    between light and dark backgrounds</div>
+                            </div>
+                            <button id="settingsThemeToggle" class="control-btn" style="padding: 0.5rem 1rem;">Toggle
+                                Theme</button>
+                        </div>
+
+                        <div class="info-item" style="padding: 1.5rem 0;">
+                            <div>
+                                <div class="info-label"
+                                    style="color: var(--text-main); font-weight: 600; font-size: 1rem;">AI Engine
+                                    Runtime</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Enable or
+                                    pause automatic predictions</div>
+                            </div>
+                            <button id="settingsAiToggle" class="control-btn primary" style="padding: 0.5rem 1rem;">AI
+                                is ON</button>
+                        </div>
+
+                        <div class="info-item" style="padding: 1.5rem 0;">
+                            <div>
+                                <div class="info-label"
+                                    style="color: var(--text-main); font-weight: 600; font-size: 1rem;">Mars Visual Profile</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Choose the Mars Mode atmosphere</div>
+                            </div>
+                            <select id="marsVariantSelect" class="control-btn" style="padding: 0.5rem 0.8rem; min-width: 180px;">
+                                <option value="dust">Mars Dust</option>
+                                <option value="hud">Mission HUD</option>
+                                <option value="storm">Red Storm</option>
+                                <option value="dawn">Solar Dawn</option>
+                            </select>
+                        </div>
+
+                        <div class="info-item" style="padding: 1.5rem 0;">
+                            <div>
+                                <div class="info-label"
+                                    style="color: var(--text-main); font-weight: 600; font-size: 1rem;">Mars Auto Cycle Demo</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Rotate profiles every 10 seconds for live demos</div>
+                            </div>
+                            <button id="marsAutoCycleToggle" class="control-btn" style="padding: 0.5rem 1rem;">Auto Cycle OFF</button>
+                        </div>
+
+                        <div class="info-item"
+                            style="padding: 1.5rem 0; flex-direction: column; align-items: flex-start; gap: 1rem; border-bottom: none;">
+                            <div style="width: 100%; display: flex; justify-content: space-between;">
+                                <div>
+                                    <div class="info-label"
+                                        style="color: var(--text-main); font-weight: 600; font-size: 1rem;">Confidence
+                                        Threshold</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Minimum
+                                        confidence required for alerts</div>
+                                </div>
+                                <span id="confValDisplay"
+                                    style="font-weight: 700; color: var(--primary); font-size: 1.2rem;">75%</span>
+                            </div>
+                            <input type="range" id="confThreshold" min="50" max="99" value="75"
+                                style="width: 100%; margin-top: 10px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- end #views-container -->
+    </div>
+
+    <div id="servoOverlay" class="servo-overlay" aria-hidden="true">
+        <div class="servo-overlay-backdrop" id="servoOverlayBackdrop"></div>
+        <section class="servo-panel" role="dialog" aria-modal="true" aria-label="Camera Servo Control Panel">
+            <div class="servo-noise" aria-hidden="true"></div>
+            <div class="servo-scanlines" aria-hidden="true"></div>
+            <header class="servo-header">
+                <div>
+                    <p class="servo-kicker">MARSIGHT // CAMERA SERVO CONTROL</p>
+                    <h2>Mission Camera Control</h2>
+                    <p class="servo-subtitle">28BYJ-48 stepper direction control for Linux Edge AI board</p>
+                </div>
+                <div class="servo-header-actions">
+                    <span class="servo-badge" id="servoBackendBadge">STEPPER ONLINE</span>
+                    <button id="servoOverlayClose" class="servo-close-btn" aria-label="Close Servo Panel">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18.3 5.71L12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.29 19.71 2.88 18.3 9.17 12 2.88 5.71 4.29 4.29l6.3 6.3 6.29-6.3z" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="servo-layout">
+                <article class="servo-card servo-card-controls">
+                    <p class="servo-card-title">Directional Control</p>
+                    <div class="servo-pad">
+                        <button class="servo-btn left" data-servo="left" aria-label="Move Left">←</button>
+                        <button class="servo-btn center" data-servo="center" aria-label="Center Camera">○</button>
+                        <button class="servo-btn right" data-servo="right" aria-label="Move Right">→</button>
+                    </div>
+                </article>
+
+                <article class="servo-card servo-card-telemetry">
+                    <p class="servo-card-title">Telemetry</p>
+                    <div class="servo-tags">
+                        <span>CAMERA LINK ACTIVE</span>
+                        <span id="servoOnlineTag">STEPPER ONLINE</span>
+                        <span>AI TRACK READY</span>
+                        <span>TARGET LOCK</span>
+                    </div>
+                    <div class="servo-stats">
+                        <div><label>SIGNAL STATUS</label><strong>STABLE</strong></div>
+                        <div><label>CAMERA POSITION</label><strong id="servoPositionText">X:90 / Y:90</strong></div>
+                        <div><label>SYSTEM RESPONSE</label><strong id="servoResponseText">NOMINAL</strong></div>
+                        <div><label>LATENCY</label><strong id="servoLatencyText">18 ms</strong></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <div id="sg90Overlay" class="servo-overlay" aria-hidden="true">
+        <div class="servo-overlay-backdrop" id="sg90OverlayBackdrop"></div>
+        <section class="servo-panel" role="dialog" aria-modal="true" aria-label="SG90 Control Panel">
+            <div class="servo-noise" aria-hidden="true"></div>
+            <div class="servo-scanlines" aria-hidden="true"></div>
+            <header class="servo-header">
+                <div>
+                    <p class="servo-kicker">MARSIGHT // SG90 CONTROL</p>
+                    <h2>Micro Servo SG90</h2>
+                    <p class="servo-subtitle">Single-axis control on digital pin 10</p>
+                </div>
+                <div class="servo-header-actions">
+                    <span class="servo-badge" id="sg90BackendBadge">SG90 ONLINE</span>
+                    <button id="sg90OverlayClose" class="servo-close-btn" aria-label="Close SG90 Panel">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18.3 5.71L12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.29 19.71 2.88 18.3 9.17 12 2.88 5.71 4.29 4.29l6.3 6.3 6.29-6.3z" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+            <div class="servo-layout">
+                <article class="servo-card servo-card-controls">
+                    <p class="servo-card-title">Directional Control</p>
+                    <div class="servo-pad">
+                        <button class="servo-btn left" data-sg90="left" aria-label="Move Left">←</button>
+                        <button class="servo-btn center" data-sg90="center" aria-label="Center SG90">○</button>
+                        <button class="servo-btn right" data-sg90="right" aria-label="Move Right">→</button>
+                    </div>
+                </article>
+
+                <article class="servo-card servo-card-telemetry">
+                    <p class="servo-card-title">Telemetry</p>
+                    <div class="servo-tags">
+                        <span>SG90 LINK ACTIVE</span>
+                        <span id="sg90OnlineTag">SG90 ONLINE</span>
+                        <span>PIN D10</span>
+                        <span>TRACK READY</span>
+                    </div>
+                    <div class="servo-stats">
+                        <div><label>POSITION</label><strong id="sg90PositionText">A:90</strong></div>
+                        <div><label>SYSTEM RESPONSE</label><strong id="sg90ResponseText">NOMINAL</strong></div>
+                        <div><label>LATENCY</label><strong id="sg90LatencyText">16 ms</strong></div>
+                        <div><label>OUTPUT</label><strong>DIGITAL 10</strong></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <div id="missionOverlay" class="mission-overlay" aria-hidden="true">
+        <div class="mission-overlay-backdrop" id="missionOverlayBackdrop"></div>
+        <section class="mission-panel" role="dialog" aria-modal="true" aria-label="Mission Control Panel">
+            <div class="mission-noise" aria-hidden="true"></div>
+            <div class="mission-scanlines" aria-hidden="true"></div>
+            <header class="mission-header">
+                <div>
+                    <p class="mission-kicker">MARSIGHT // MISSION CONTROL</p>
+                    <h2>Mission Control</h2>
+                    <p class="mission-subtitle">Advanced colony monitoring interface</p>
+                </div>
+                <div class="mission-header-actions">
+                    <span class="mission-badge">MISSION MODE ACTIVE</span>
+                    <button id="missionOverlayClose" class="mission-close-btn" aria-label="Close Mission Control">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18.3 5.71L12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.29 19.71 2.88 18.3 9.17 12 2.88 5.71 4.29 4.29l6.3 6.3 6.29-6.3z" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="mission-grid">
+                <article class="mission-card">
+                    <p class="mission-card-title">AI STATUS</p>
+                    <p class="mission-card-value" id="missionAiStatus">ONLINE</p>
+                    <div class="mission-meter"><span style="width: 91%"></span></div>
+                </article>
+                <article class="mission-card">
+                    <p class="mission-card-title">CAMERA LINK</p>
+                    <p class="mission-card-value" id="missionCameraLink">LOCKED</p>
+                    <div class="mission-meter"><span style="width: 84%"></span></div>
+                </article>
+                <article class="mission-card">
+                    <p class="mission-card-title">SYSTEM HEALTH</p>
+                    <p class="mission-card-value" id="missionSystemHealth">98.2%</p>
+                    <div class="mission-meter"><span id="missionHealthMeter" style="width: 98%"></span></div>
+                </article>
+                <article class="mission-card">
+                    <p class="mission-card-title">MISSION TIME</p>
+                    <p class="mission-card-value" id="missionTime">00:00:00</p>
+                    <p class="mission-card-note">Session runtime</p>
+                </article>
+                <article class="mission-card">
+                    <p class="mission-card-title">DETECTION LATENCY</p>
+                    <p class="mission-card-value" id="missionLatency">37 ms</p>
+                    <p class="mission-card-note">Edge pipeline estimate</p>
+                </article>
+                <article class="mission-card">
+                    <p class="mission-card-title">SIGNAL STRENGTH</p>
+                    <p class="mission-card-value" id="missionSignal">92%</p>
+                    <div class="mission-meter"><span id="missionSignalMeter" style="width: 92%"></span></div>
+                </article>
+                <article class="mission-card mission-card-threat" id="missionThreatCard">
+                    <p class="mission-card-title">THREAT LEVEL</p>
+                    <p class="mission-card-value" id="missionThreatLevel">LOW</p>
+                    <div class="threat-gauge"><span id="missionThreatGauge" style="width: 24%"></span></div>
+                    <p class="mission-card-note" id="missionThreatDetail">Nominal crop behavior detected</p>
+                </article>
+                <article class="mission-card mission-card-wide">
+                    <p class="mission-card-title">TELEMETRY</p>
+                    <div class="telemetry-lines">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                    <p class="mission-card-note">HUD stream synchronized to AI cycle</p>
+                </article>
+                <article class="mission-card mission-card-wide">
+                    <p class="mission-card-title">EDGE AI STATUS</p>
+                    <div class="mission-tags">
+                        <span>ACTIVE MONITORING</span>
+                        <span>TARGET ANALYSIS</span>
+                        <span>CAMERA FEED STATUS: STABLE</span>
+                        <span>CPU STATUS: OPTIMAL</span>
+                    </div>
+                </article>
+
+                <article class="mission-card mission-card-radar">
+                    <p class="mission-card-title">SECTOR RADAR</p>
+                    <div class="radar-wrap" id="missionRadar">
+                        <div class="radar-ring"></div>
+                        <div class="radar-ring"></div>
+                        <div class="radar-ring"></div>
+                        <div class="radar-sweep"></div>
+                        <span class="radar-blip radar-blip-1"></span>
+                        <span class="radar-blip radar-blip-2"></span>
+                        <span class="radar-blip radar-blip-3"></span>
+                    </div>
+                    <p class="mission-card-note">Perimeter scan and anomaly watch</p>
+                </article>
+
+                <article class="mission-card mission-card-map">
+                    <p class="mission-card-title">ORBITAL COLONY MAP</p>
+                    <div class="orbital-map" id="orbitalMap">
+                        <div class="orbital-core"></div>
+                        <div class="orbital-ring orbital-ring-1"></div>
+                        <div class="orbital-ring orbital-ring-2"></div>
+                        <div class="orbital-ring orbital-ring-3"></div>
+                        <span class="orbital-node orbital-node-a"></span>
+                        <span class="orbital-node orbital-node-b"></span>
+                        <span class="orbital-target" id="orbitalTarget"></span>
+                    </div>
+                    <p class="mission-card-note">Colony sectors and target lock projection</p>
+                </article>
+
+                <article class="mission-card mission-card-timeline">
+                    <p class="mission-card-title">MISSION EVENT TIMELINE</p>
+                    <ul class="mission-timeline" id="missionTimeline">
+                        <li><span>T-00:00</span><strong>Mission Control initialized</strong></li>
+                        <li><span>T-00:02</span><strong>Telemetry channel synchronized</strong></li>
+                        <li><span>T-00:04</span><strong>AI watch mode active</strong></li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </div>
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Chart.js and UI Interactions Script -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/js/app.js" defer></script>
+
+    <!-- UNCHANGED FETCH LOGIC FROM ORIGINAL -->
+
+
+
+    <!-- SPA Navigation and Multi-View Logic -->
+
+</body>
+
+</html>
